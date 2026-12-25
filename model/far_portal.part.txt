@@ -1,0 +1,19 @@
+partdown 3
+part "Portal spate" {
+  material "1018 steel"
+  color "#59697a"
+  made by saw then weld then coat
+
+  param clear = 940 mm in 900..940 mm "Lumină între stâlpi"
+  sketch post_plan on xy { outline = rect(100 mm, 100 mm, center: [clear / 2 + 50 mm, 1500 mm], corner: 8 mm) }
+  post = extrude(post_plan, 1115 mm)
+  sketch base_plan on xy { outline = rect(220 mm, 220 mm, center: [clear / 2 + 60 mm, 1500 mm], corner: 10 mm) - repeat(circle(d: 18 mm), at: grid(center: [clear / 2 + 60 mm, 1500 mm], count: [2, 2], step: [170 mm, 170 mm])) }
+  base = extrude(base_plan, 15 mm)
+  // Corner gussets keep the frame square when the carriage stops
+  sketch gusset_plan on xz(-1494 mm) { outline = polygon([[clear / 2 + 5 mm, 940 mm], [clear / 2 + 5 mm, 1115 mm], [clear / 2 - 170 mm, 1115 mm]]) }
+  gusset = extrude(gusset_plan, 12 mm, down: true)
+  left = mirror(post + base + gusset, across: yz)
+  sketch beam_plan on yz { outline = rect(100 mm, 100 mm, center: [1500 mm, 1160 mm], corner: 8 mm) }
+  beam = extrude(beam_plan, clear + 200 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

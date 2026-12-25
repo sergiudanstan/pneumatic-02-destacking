@@ -1,0 +1,16 @@
+partdown 3
+part "Bandă transportor stivă" {
+  material "PVC" (density: 1300 kg/m3)
+  color "#2f6b57"
+  bought
+
+  param width = 700 mm in 600..720 mm "Lățimea benzii"
+  // Closed loop around both drums
+  sketch loop on xz {
+    outer = slot(from: [-1400 mm, 386 mm], to: [620 mm, 386 mm], width: 128 mm)
+    inner = slot(from: [-1400 mm, 386 mm], to: [620 mm, 386 mm], width: 120 mm)
+    outline = outer - inner
+  }
+  belt = extrude(loop, width, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

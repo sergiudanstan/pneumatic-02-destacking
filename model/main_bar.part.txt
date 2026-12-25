@@ -1,0 +1,17 @@
+partdown 3
+part "Braț de aspirație (4)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  made by saw then drill
+
+  param length = 680 mm in 600..700 mm "Lungime"
+  sketch plan on xy(962 mm) {
+    slots = slot(from: [250 mm, 0], to: [310 mm, 0], width: 12.5 mm) + slot(from: [-310 mm, 0], to: [-250 mm, 0], width: 12.5 mm)
+    outline = rect(length, 60 mm, corner: 4 mm) - slots
+  }
+  bar = extrude(plan, 30 mm)
+  sketch groove_plan on bar.front { grooves = rect(length + 10 mm, 8 mm, center: [0, 977 mm]) }
+  groove_front = cut(groove_plan, depth: 6 mm)
+  groove_back = mirror(groove_front, across: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

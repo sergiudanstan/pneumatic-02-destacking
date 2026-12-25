@@ -1,0 +1,23 @@
+partdown 3
+part "Motoreductor" {
+  material "Cast iron" (density: 5200 kg/m3)
+  color "#2f6fa8"
+  bought
+
+  param bore = 30.4 mm in 20..32 mm "Arbore tubular"
+  // Hollow-shaft gearbox
+  sketch box_plan on xy { outline = rect(110 mm, 130 mm, center: [0, -5 mm], corner: 14 mm) - circle(d: bore) }
+  gearbox = extrude(box_plan, 84 mm)
+  sketch cover_plan on gearbox.top { ring = circle(d: 84 mm) - circle(d: bore) }
+  cover = extrude(cover_plan, 6 mm)
+  // Motor hangs below, with cooling ribs
+  sketch flange_plan on gearbox.front { disc = circle(d: 82 mm, center: [0, 42 mm]) }
+  neck = extrude(flange_plan, 14 mm)
+  sketch motor_plan on neck.end { ribbed = circle(d: 100 mm, center: [0, 42 mm]) - move(spin(rect(5 mm, 9 mm, center: [50 mm, 0]), count: 24), by: [0, 42 mm]) }
+  motor = extrude(motor_plan, 150 mm)
+  sketch fan_plan on motor.end { cap = circle(d: 104 mm, center: [0, 42 mm]) }
+  fan_cap = extrude(fan_plan, 34 mm)
+  sketch terminal_plan on yz { outline = rect(64 mm, 44 mm, center: [-160 mm, 100 mm], corner: 5 mm) }
+  terminal = extrude(terminal_plan, 70 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

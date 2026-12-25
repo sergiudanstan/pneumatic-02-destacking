@@ -1,0 +1,404 @@
+{
+ "title": "Try it",
+ "about": "Un ciclu: prinde, mută, așază, indexează",
+ "show": "world",
+ "format": "4.158",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "design": {
+  "fixed": true,
+  "loose": [
+   "placed_panel",
+   "stack[12]",
+   "stack[13]",
+   "stack[14]",
+   "stack[15]"
+  ],
+  "standIns": {
+   "cleats[0]": [],
+   "cleats[1]": [],
+   "cleats[2]": [],
+   "cleats[3]": [],
+   "cleats[4]": [],
+   "cleats[5]": [],
+   "cleats[6]": [],
+   "cleats[7]": [],
+   "cleats[8]": [],
+   "cleats[9]": []
+  }
+ },
+ "joints": {
+  "travel": {
+   "sound": "plain",
+   "friction": "20 N"
+  },
+  "lift": {
+   "sound": "plain",
+   "friction": "400 N"
+  }
+ },
+ "camera": {
+  "from": [
+   "40 deg",
+   "22 deg"
+  ],
+  "at": [
+   0,
+   "780 mm",
+   "760 mm"
+  ],
+  "span": "4200 mm"
+ },
+ "scenes": [
+  {
+   "title": "Mută un panou",
+   "duration": "7 s",
+   "expect": [
+    "travel of stack[15] over 1.5 m",
+    "stack[15] on index_belts"
+   ],
+   "inputs": [
+    "stack.thick = 18 mm",
+    "index_belts.zmax = 700 mm",
+    "cups.d <= 75 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": "0.1 s",
+     "change": "placed_panel",
+     "opacity": 1,
+     "button": "Mută un panou",
+     "restarts": true
+    },
+    {
+     "t": "0.5 s",
+     "for": "0.7 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "1.3 s",
+     "for": "1.4 s",
+     "drive": "travel",
+     "to": "1000 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "2.7 s",
+     "for": "0.6 s",
+     "drive": "lift",
+     "to": "112.4 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "3.6 s",
+     "for": "0.5 s",
+     "drive": "lift",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.1 s",
+     "for": "1.3 s",
+     "drive": "travel",
+     "to": "0 mm",
+     "most": "900 N"
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "carry": "placed_panel",
+     "to": [
+      0,
+      "2600 mm",
+      "700.5 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "20 s"
+    },
+    {
+     "t": "5.2 s",
+     "for": "0.3 s",
+     "change": "placed_panel",
+     "opacity": 0
+    },
+    {
+     "t": "5.6 s",
+     "for": "0.7 s",
+     "drive": "lift",
+     "to": "110.4 mm",
+     "most": "900 N",
+     "hold": "999 s"
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[0]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[0]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[1]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[1]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[2]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[2]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[5]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[5]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[6]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[6]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[7]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[7]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[3]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[3]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[4]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[4]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[8]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[8]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "change": "cleats[9]",
+     "shift": [
+      "800 mm",
+      0,
+      0
+     ],
+     "opacity": 0
+    },
+    {
+     "t": "5.55 s",
+     "for": "0 s",
+     "change": "cleats[9]",
+     "shift": [
+      0,
+      0,
+      0
+     ],
+     "opacity": 1
+    },
+    {
+     "t": "0.5 s",
+     "for": "0.7 s",
+     "carry": "stack[15]",
+     "to": [
+      0,
+      0,
+      "811 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.1 s"
+    },
+    {
+     "t": "1.3 s",
+     "for": "1.4 s",
+     "carry": "stack[15]",
+     "to": [
+      0,
+      "1000 mm",
+      "811 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    },
+    {
+     "t": "2.7 s",
+     "for": "0.6 s",
+     "carry": "stack[15]",
+     "to": [
+      0,
+      "1000 mm",
+      "700.5 mm"
+     ],
+     "lift": 0,
+     "hand": false,
+     "hold": "0.2 s"
+    },
+    {
+     "t": "4.3 s",
+     "for": "1.2 s",
+     "carry": "stack[15]",
+     "to": [
+      0,
+      "1800 mm",
+      "700.5 mm"
+     ],
+     "lift": 0,
+     "hand": false
+    }
+   ]
+  }
+ ]
+}

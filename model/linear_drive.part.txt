@@ -1,0 +1,28 @@
+partdown 3
+part "Ax pneumatic fără tijă (8)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param y0 = -580 mm in -600..-500 mm "Capăt apropiat"
+  param y1 = 1560 mm in 1400..1600 mm "Capăt îndepărtat"
+  // Extruded cylinder profile with T-slots
+  sketch profile on xz(-y0) {
+    body = rect(90 mm, 100 mm, center: [-120 mm, 1260 mm], corner: 5 mm)
+    slots = rect(12 mm, 9 mm, center: [-75 mm, 1238 mm]) + rect(12 mm, 9 mm, center: [-75 mm, 1282 mm]) + rect(12 mm, 9 mm, center: [-165 mm, 1238 mm]) + rect(12 mm, 9 mm, center: [-165 mm, 1282 mm])
+    outline = body - slots
+  }
+  tube_body = extrude(profile, y1 - y0, down: true)
+  // End caps with cushioning
+  sketch cap_plan on xz(-y0) { outline = rect(98 mm, 108 mm, center: [-120 mm, 1264 mm], corner: 7 mm) }
+  cap_near = extrude(cap_plan, 45 mm, down: true)
+  sketch cap_plan_far on xz(-y1) { outline = rect(98 mm, 108 mm, center: [-120 mm, 1264 mm], corner: 7 mm) }
+  cap_far = extrude(cap_plan_far, 45 mm)
+  // Guide rail on top
+  sketch rail_plan on xz(-y0 - 45 mm) { outline = rect(30 mm, 16 mm, center: [-120 mm, 1317 mm], corner: 1.5 mm) }
+  rail = extrude(rail_plan, y1 - y0 - 90 mm, down: true)
+  // Air ports and cushion screws
+  ports = hole(cap_near.front, at: [[-140 mm, 1282 mm], [-100 mm, 1238 mm]], d: 14 mm, depth: 12 mm)
+  cushion = hole(cap_near.front, at: [[-140 mm, 1238 mm], [-100 mm, 1282 mm]], d: 7 mm, depth: 6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

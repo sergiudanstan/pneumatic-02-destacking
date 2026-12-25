@@ -1,0 +1,15 @@
+partdown 3
+part "Distribuitor (11)" {
+  material "6061-T6"
+  color "#2f6fa8"
+  bought
+
+  param width = 64 mm in 50..80 mm "Lățime"
+  sketch plan on xy(992 mm) { outline = rect(width, 44 mm, center: [115 mm, 0], corner: 3 mm) }
+  block = extrude(plan, 28 mm)
+  // One push-in fitting for each cup
+  sketch fit_front on block.front { rings = circle(d: 14 mm, center: [100 mm, 1006 mm]) + circle(d: 14 mm, center: [130 mm, 1006 mm]) }
+  fittings = extrude(fit_front, 10 mm)
+  fittings_back = mirror(fittings, across: xz)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

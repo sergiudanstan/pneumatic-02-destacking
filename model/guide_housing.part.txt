@@ -1,0 +1,17 @@
+partdown 3
+part "Ghidaj (9)" {
+  material "6061-T6"
+  color "#c3c8cc"
+  bought
+
+  param rod_pitch = 150 mm in 140..160 mm "Distanța între coloane"
+  // H-shaped housing: two bearing blocks and a bridge
+  sketch h_plan on yz {
+    outline = rect(52 mm, 166 mm, center: [rod_pitch / 2, 1263 mm], corner: 4 mm) + rect(52 mm, 166 mm, center: [-rod_pitch / 2, 1263 mm], corner: 4 mm) + rect(rod_pitch, 25 mm, center: [0, 1192.5 mm])
+  }
+  housing = extrude(h_plan, 68 mm, both: true)
+  rod_bores = hole(housing.top, at: [[0, rod_pitch / 2], [0, -rod_pitch / 2]], d: 20.6 mm)
+  nose = hole(housing.bottom, at: [0, 0], d: 36 mm)
+  screws = hole(housing.right, at: [[-75 mm, 1200 mm], [-75 mm, 1326 mm], [75 mm, 1200 mm], [75 mm, 1326 mm]], d: 7 mm, counterbore_d: 11 mm, counterbore_depth: 6 mm, depth: 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

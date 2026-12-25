@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T17:30:00Z"
+ },
+ "title": "Destivuitor pneumatic de panouri",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Mută panouri din stivă pe bandă"
+  },
+  {
+   "title": "Build it",
+   "about": "Ce cumperi, ce sudezi, cum montezi"
+  },
+  {
+   "title": "Size vacuum",
+   "about": "Forța ventuzelor față de masă"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-25T17:21:20.236Z"}
+}

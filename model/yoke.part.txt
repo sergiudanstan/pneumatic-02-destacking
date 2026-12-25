@@ -1,0 +1,25 @@
+partdown 3
+part "Placă și con de prindere" {
+  material "6061-T6"
+  color "#8d979f"
+  made by machine then weld
+
+  param plate_t = 15 mm in 12..20 mm "Grosimea plăcii"
+  sketch plate_plan on xy(1117 mm - plate_t) { outline = rect(80 mm, 210 mm, corner: 8 mm) }
+  plate = extrude(plate_plan, plate_t)
+  // Tapered bracket down to the suction arm
+  sketch low on xy(992 mm) { outline = rect(56 mm, 56 mm, corner: 4 mm) }
+  sketch high on xy(1104 mm) { outline = rect(70 mm, 130 mm, corner: 4 mm) }
+  bracket = loft([low, high])
+  rod_seats = hole(plate.top, at: [[0, 75 mm], [0, -75 mm]], d: 20 mm, depth: 13 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame lift_axis = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame arm_0 = place(origin: [-290 mm, 0, 942 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lever_0 = place(origin: [-290 mm, 0, 992 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_1 = place(origin: [290 mm, 0, 942 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lever_1 = place(origin: [290 mm, 0, 992 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_0 = place(origin: [-290 mm, -200 mm, 830 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_1 = place(origin: [-290 mm, 200 mm, 830 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_2 = place(origin: [290 mm, -200 mm, 830 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame cup_3 = place(origin: [290 mm, 200 mm, 830 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

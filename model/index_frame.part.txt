@@ -1,0 +1,33 @@
+partdown 3
+part "Cadru bandă indexată" {
+  material "1018 steel"
+  color "#59697a"
+  made by saw then weld then coat
+
+  param plate_t = 12 mm in 8..15 mm "Grosime plăci laterale"
+  // Side plates carry the pulley bearings
+  sketch plate_plan on yz(225 mm) {
+    web = rect(1956.6 mm, 100 mm, center: [1478.3 mm, 640 mm], corner: 20 mm)
+    bores = repeat(circle(d: 26 mm), at: [[560 mm, 646 mm], [2396.6 mm, 646 mm]])
+    outline = web - bores
+  }
+  plate_right = extrude(plate_plan, plate_t)
+  sketch leg_plan on xy {
+    outline = rect(50 mm, 50 mm, center: [260 mm, 800 mm], corner: 4 mm) + rect(50 mm, 50 mm, center: [260 mm, 2150 mm], corner: 4 mm)
+  }
+  legs_right = extrude(leg_plan, 680 mm)
+  sketch foot_plan on xy {
+    outline = rect(110 mm, 110 mm, center: [270 mm, 800 mm], corner: 8 mm) + rect(110 mm, 110 mm, center: [270 mm, 2150 mm], corner: 8 mm)
+  }
+  feet_right = extrude(foot_plan, 10 mm)
+  // Slide beds hold up the loaded side of each belt
+  sketch bed_plan on xz(-640 mm) { outline = rect(50 mm, 40.8 mm, center: [180 mm, 675.4 mm], corner: 2 mm) }
+  bed_right = extrude(bed_plan, 1676 mm, down: true)
+  left_side = mirror(plate_right + legs_right + feet_right + bed_right, across: yz)
+  // Cross ties pass between the two runs of the belts
+  sketch tie_plan on yz {
+    outline = rect(50 mm, 40 mm, center: [800 mm, 638 mm]) + rect(50 mm, 40 mm, center: [1500 mm, 638 mm]) + rect(50 mm, 40 mm, center: [2150 mm, 638 mm]) + rect(40 mm, 50 mm, center: [800 mm, 260 mm]) + rect(40 mm, 50 mm, center: [2150 mm, 260 mm])
+  }
+  ties = extrude(tie_plan, 478 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

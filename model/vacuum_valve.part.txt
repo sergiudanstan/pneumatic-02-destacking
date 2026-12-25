@@ -1,0 +1,12 @@
+partdown 3
+part "Supapă de economie vid (12)" {
+  material "360 brass"
+  color "#c9a24a"
+  bought
+
+  param across = 24 mm in 20..27 mm "Deschidere cheie"
+  sketch plan on xy(30 mm) { outline = ngon(6, across: across) }
+  body = extrude(plan, 20 mm)
+  soft = chamfer(edges(body.top) + edges(body.bottom), 1 mm)
+  frame lip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

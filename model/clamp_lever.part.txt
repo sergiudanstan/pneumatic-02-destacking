@@ -1,0 +1,16 @@
+partdown 3
+part "Manetă de fixare" {
+  material "1018 steel"
+  color "#e8752b"
+  bought
+
+  param reach = 70 mm in 50..90 mm "Lungimea manetei"
+  // Stud, hub and angled handle
+  sketch half on xz { profile = polygon([[0, -46 mm], [6 mm, -46 mm], [6 mm, 0], [13 mm, 0], [13 mm, 26 mm], [0, 26 mm]]) }
+  hub = revolve(half, axis: y)
+  handle = tube(along: [[0, 0, 16 mm], [0, 24 mm, 24 mm], [0, reach, 40 mm]], d: 9 mm, bend: 12 mm)
+  let tip = [0, reach, 40 mm]
+  sketch knob_plan on yz { half_disc = path([reach - 8 mm, 40 mm], arc([reach + 8 mm, 40 mm], center: [reach, 40 mm], way: ccw)) }
+  knob = revolve(knob_plan, axis: x, at: 40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

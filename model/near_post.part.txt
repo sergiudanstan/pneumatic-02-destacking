@@ -1,0 +1,16 @@
+partdown 3
+part "Stâlp portal" {
+  material "1018 steel"
+  color "#59697a"
+  made by saw then weld then coat
+
+  param height = 1210 mm in 1100..1210 mm "Înălțime"
+  sketch post_plan on xy { outline = rect(100 mm, 100 mm, center: [-120 mm, -530 mm], corner: 8 mm) }
+  post = extrude(post_plan, height)
+  sketch base_plan on xy { outline = rect(230 mm, 220 mm, center: [-120 mm, -540 mm], corner: 10 mm) - repeat(circle(d: 18 mm), at: grid(center: [-120 mm, -540 mm], count: [2, 2], step: [180 mm, 170 mm])) }
+  base = extrude(base_plan, 15 mm)
+  // Gussets stiffen the foot along the travel
+  sketch gusset_plan on yz(-126 mm) { outline = polygon([[-645 mm, 10 mm], [-575 mm, 10 mm], [-575 mm, 130 mm]]) }
+  gusset = extrude(gusset_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

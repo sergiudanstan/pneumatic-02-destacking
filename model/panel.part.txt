@@ -1,0 +1,13 @@
+partdown 3
+part "Panou PAL (1)" {
+  material "Chipboard" (density: 680 kg/m3)
+  color "#d9b27c"
+  made by saw
+
+  param length = 800 mm in 600..800 mm "Lungime"
+  param width = 600 mm in 400..600 mm "Lățime"
+  param thick = 18 mm in 8..25 mm "Grosime"
+  sketch plan on xy { outline = rect(length, width) }
+  board = extrude(plan, thick - 0.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

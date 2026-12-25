@@ -1,0 +1,16 @@
+partdown 3
+part "Generator de vid (10)" {
+  material "6061-T6"
+  color "#3d4650"
+  bought
+
+  param length = 84 mm in 60..100 mm "Lungime"
+  sketch plan on xy(1020 mm) { outline = rect(length, 30 mm, center: [115 mm, 0], corner: 3 mm) }
+  body = extrude(plan, 34 mm)
+  // Silencer on the exhaust side
+  sketch silencer_plan on body.right { disc = circle(d: 20 mm, center: [0, 1037 mm]) }
+  silencer = extrude(silencer_plan, 40 mm)
+  sketch inlet_plan on body.left { disc = circle(d: 14 mm, center: [0, 1037 mm]) }
+  inlet = extrude(inlet_plan, 12 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

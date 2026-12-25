@@ -1,0 +1,15 @@
+partdown 3
+part "Curea bandă indexată (6)" {
+  material "PU" (density: 1200 kg/m3)
+  color "#33393f"
+  bought
+
+  param width = 50 mm in 30..50 mm "Lățimea curelei"
+  sketch loop on yz {
+    outer = slot(from: [560 mm, 646 mm], to: [2396.6 mm, 646 mm], width: 108 mm)
+    inner = slot(from: [560 mm, 646 mm], to: [2396.6 mm, 646 mm], width: 100 mm)
+    outline = outer - inner
+  }
+  belt = extrude(loop, width, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

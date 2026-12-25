@@ -1,0 +1,13 @@
+partdown 3
+part "Traversă ventuze" {
+  material "6061-T6"
+  color "#c3c8cc"
+  made by saw then drill
+
+  param cup_pitch = 400 mm in 300..440 mm "Distanța între ventuze"
+  sketch plan on xy { outline = rect(44 mm, cup_pitch + 60 mm, corner: 4 mm) }
+  bar = extrude(plan, 20 mm)
+  cup_holes = hole(bar.top, at: [[0, cup_pitch / 2], [0, -cup_pitch / 2]], d: 22.4 mm)
+  middle = hole(bar.top, at: [0, 0], d: 12.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

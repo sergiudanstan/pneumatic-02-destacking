@@ -1,0 +1,21 @@
+partdown 3
+part "Cilindru pneumatic (7)" {
+  material "6061-T6"
+  color "#aeb6bc"
+  bought
+
+  param bore = 50 mm in 40..50 mm "Alezaj"
+  sketch barrel_plan on xy(1235 mm) {
+    grooves = spin(rect(6 mm, 5 mm, center: [31 mm, 0]), count: 4)
+    outline = rect(62 mm, 62 mm, corner: 10 mm) - grooves - circle(d: bore)
+  }
+  barrel = extrude(barrel_plan, 440 mm)
+  sketch cap_plan on xy(1205 mm) { outline = rect(65 mm, 65 mm, corner: 7 mm) - circle(d: 20.6 mm) }
+  front_cap = extrude(cap_plan, 30.5 mm)
+  sketch rear_plan on xy(1674.5 mm) { outline = rect(65 mm, 65 mm, corner: 7 mm) }
+  rear_cap = extrude(rear_plan, 35.5 mm)
+  screws = hole(rear_cap.top, at: grid(center: [0, 0], count: [2, 2], step: [46 mm, 46 mm]), d: 12 mm, depth: 8 mm)
+  ports = hole(rear_cap.right, at: [0, 1692 mm], d: 12 mm, depth: 10 mm)
+  port_low = hole(front_cap.right, at: [0, 1220 mm], d: 12 mm, depth: 10 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

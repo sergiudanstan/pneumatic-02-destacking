@@ -1,0 +1,11 @@
+partdown 3
+part "Pinten de antrenare" {
+  material "PU" (density: 1200 kg/m3)
+  color "#e8752b"
+  made by mold
+
+  param tall = 40 mm in 20..40 mm "Înălțime"
+  sketch side_view on xz { wedge = polygon([[-60 mm, 0], [0, 0], [0, tall], [-22 mm, tall]], corner: [1 mm, 1 mm, 3 mm, 3 mm]) }
+  wedge = extrude(side_view, 44 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

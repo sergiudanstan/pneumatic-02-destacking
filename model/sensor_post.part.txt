@@ -1,0 +1,13 @@
+partdown 3
+part "Suport senzor" {
+  material "1018 steel"
+  color "#59697a"
+  made by laser then bend then coat
+
+  param height = 505 mm in 480..600 mm "Înălțime"
+  sketch post_plan on xy { outline = rect(40 mm, 8 mm, center: [395 mm, -484 mm]) }
+  post = extrude(post_plan, height)
+  sketch foot_plan on xy { outline = rect(76 mm, 60 mm, center: [395 mm, -510 mm], corner: 5 mm) - circle(d: 11 mm, center: [395 mm, -518 mm]) }
+  foot = extrude(foot_plan, 8 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

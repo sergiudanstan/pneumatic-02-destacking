@@ -1,0 +1,19 @@
+partdown 3
+part "Ax cu roți de curea" {
+  material "304 stainless"
+  color "#d3d7da"
+  made by turn then weld
+
+  param shaft = 262 mm in 240..380 mm "Capăt de arbore antrenat"
+  sketch wheel_plan on xy(152 mm) { outline = circle(d: 99.6 mm) }
+  wheel_top = extrude(wheel_plan, 56 mm)
+  sketch hub_plan on wheel_top.top { ring = circle(d: 84 mm) - circle(d: 44 mm) }
+  hub_cut = cut(hub_plan, depth: 10 mm)
+  wheel_low = mirror(wheel_top + hub_cut, across: xy)
+  // Tube that keeps the two belts in step
+  sketch tube_plan on xy { outline = circle(d: 48 mm) }
+  tube_body = extrude(tube_plan, 320 mm, both: true)
+  sketch shaft_plan on xy(-256 mm) { outline = circle(d: 25 mm) }
+  axle = extrude(shaft_plan, 256 mm + shaft)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

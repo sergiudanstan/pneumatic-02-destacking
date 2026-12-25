@@ -1,0 +1,10 @@
+partdown 3
+part "Furtun vid lung" {
+  material "PU" (density: 1200 kg/m3)
+  color "#22262a"
+  bought
+
+  param d = 8 mm in 6..10 mm "Diametru furtun"
+  hose = tube(along: spline([[-290 mm, 200 mm, 989 mm], [-290 mm, 200 mm, 1008 mm], [-270 mm, 184 mm, 1036 mm], [-200 mm, 145 mm, 1036 mm], [-90 mm, 104 mm, 1016 mm], [30 mm, 88 mm, 1007 mm], [88 mm, 66 mm, 1006 mm], [100 mm, 50 mm, 1006 mm], [100 mm, 34 mm, 1006 mm]]), d: d)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

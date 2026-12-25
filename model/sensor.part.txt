@@ -1,0 +1,13 @@
+partdown 3
+part "Senzor (5)" {
+  material "ABS"
+  color "#f0b323"
+  bought
+
+  param tall = 60 mm in 40..80 mm "Înălțime"
+  sketch plan on xy(-20 mm) { outline = rect(30 mm, tall, center: [0, 6 mm], corner: 4 mm) }
+  body = extrude(plan, 20 mm)
+  lens = hole(body.top, at: [0, 0], d: 14 mm, depth: 2 mm)
+  color lens.floor "#8f1d1d"
+  frame eye = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

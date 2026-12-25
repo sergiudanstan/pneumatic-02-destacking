@@ -1,0 +1,10 @@
+partdown 3
+part "Furtun vid scurt" {
+  material "PU" (density: 1200 kg/m3)
+  color "#22262a"
+  bought
+
+  param d = 8 mm in 6..10 mm "Diametru furtun"
+  hose = tube(along: spline([[290 mm, 200 mm, 989 mm], [290 mm, 200 mm, 1008 mm], [272 mm, 180 mm, 1036 mm], [225 mm, 135 mm, 1036 mm], [165 mm, 85 mm, 1014 mm], [131 mm, 54 mm, 1006 mm], [130 mm, 34 mm, 1006 mm]]), d: d)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

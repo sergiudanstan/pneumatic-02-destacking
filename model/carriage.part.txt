@@ -1,0 +1,19 @@
+partdown 3
+part "Sanie" {
+  material "6061-T6"
+  color "#8d979f"
+  made by machine
+
+  param length = 240 mm in 200..260 mm "Lungimea saniei"
+  // Saddle over the beam, with two runners beside the rail
+  sketch section on xz {
+    saddle = polygon([[-67 mm, 1185 mm], [-34 mm, 1185 mm], [-34 mm, 1346 mm], [-172 mm, 1346 mm], [-172 mm, 1327 mm], [-67 mm, 1327 mm]], corner: 1.5 mm)
+    runners = rect(22 mm, 17 mm, center: [-92 mm, 1320.5 mm]) + rect(22 mm, 17 mm, center: [-148 mm, 1320.5 mm])
+    outline = saddle + runners
+  }
+  saddle = extrude(section, length, both: true)
+  screws = hole(saddle.top, at: grid(center: [-120 mm, 0], count: [2, 4], step: [56 mm, 60 mm]), d: 7 mm, counterbore_d: 12 mm, counterbore_depth: 7 mm, depth: 16 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame travel_axis = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame lift_axis = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

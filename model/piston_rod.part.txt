@@ -1,0 +1,11 @@
+partdown 3
+part "Tijă cu piston" {
+  material "304 stainless"
+  color "#dfe3e6"
+  bought
+
+  param rod_d = 20 mm in 16..20 mm "Diametrul tijei"
+  sketch half on xz { profile = polygon([[0, 1117 mm], [22 mm, 1117 mm], [22 mm, 1129 mm], [15 mm, 1129 mm], [15 mm, 1141 mm], [rod_d / 2, 1141 mm], [rod_d / 2, 1645 mm], [24.8 mm, 1645 mm], [24.8 mm, 1670 mm], [0, 1670 mm]]) }
+  rod = revolve(half, axis: y)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

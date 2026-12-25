@@ -1,0 +1,18 @@
+partdown 3
+part "Lagăr cu flanșă" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#4d5a66"
+  bought
+
+  param bore = 30.4 mm in 20..32 mm "Alezaj"
+  sketch plan on xy {
+    outline = round(rect(76 mm, 76 mm, corner: 14 mm), 3 mm) - circle(d: bore)
+  }
+  flange = extrude(plan, 12 mm)
+  sketch hub_plan on flange.top { ring = circle(d: 52 mm) - circle(d: bore) }
+  hub = extrude(hub_plan, 8 mm)
+  // Four mounting screws
+  sketch screw_plan on flange.top { heads = repeat(ngon(6, across: 13 mm), at: grid(center: [0, 0], count: [2, 2], step: [52 mm, 52 mm])) }
+  screws = extrude(screw_plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,18 @@
+partdown 3
+part "Rolă de susținere (3)" {
+  material "304 stainless"
+  color "#d3d7da"
+  bought
+
+  param d = 59.6 mm in 50..60 mm "Diametrul rolei"
+  // Roller with a shaft that sits in the frame ears
+  sketch body on xz { half = polygon([[0, -345 mm], [d / 2, -345 mm], [d / 2, 345 mm], [0, 345 mm]]) }
+  roll = revolve(body, axis: y)
+  sketch dish on roll.top { ring = circle(d: 50 mm) - circle(d: 28 mm) }
+  dish_top = cut(dish, depth: 6 mm)
+  sketch dish2 on roll.bottom { ring = circle(d: 50 mm) - circle(d: 28 mm) }
+  dish_low = cut(dish2, depth: 6 mm)
+  sketch shaft_plan on xy { outline = circle(d: 15 mm) }
+  axle = extrude(shaft_plan, 760 mm, both: true)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,37 @@
+partdown 3
+part "Cadru transportor stivă" {
+  material "1018 steel"
+  color "#59697a"
+  made by saw then weld then coat
+
+  param rail_t = 12 mm in 8..15 mm "Grosime lonjeron"
+  let rollers = row(from: [-1290 mm, 416 mm], to: [510 mm, 416 mm], count: 13)
+  let legs = [-1250 mm, -350 mm, 500 mm]
+  // Side plates carry the roller shafts in small ears
+  sketch rail_plan on xz(362 mm) {
+    ears = repeat(rect(36 mm, 40 mm, center: [0, -5 mm], corner: 4 mm), at: rollers)
+    web = rect(2120 mm, 126 mm, center: [-390 mm, 353 mm], corner: 6 mm)
+    bores = repeat(circle(d: 15.4 mm), at: rollers)
+    ends = repeat(circle(d: 31 mm), at: [[-1400 mm, 386 mm], [620 mm, 386 mm]])
+    outline = web + ears - bores - ends
+  }
+  rail_front = extrude(rail_plan, rail_t)
+  // Legs stand outside the side plates
+  sketch leg_plan on xy {
+    outline = repeat(rect(60 mm, 64 mm, center: [0, -402 mm], corner: 4 mm), at: [[legs[0], 0], [legs[1], 0], [legs[2], 0]])
+  }
+  legs_front = extrude(leg_plan, 380 mm)
+  // Foot plates for the floor anchors
+  sketch foot_plan on xy {
+    outline = repeat(rect(120 mm, 120 mm, center: [0, -404 mm], corner: 8 mm) - circle(d: 13 mm, center: [-45 mm, -449 mm]) - circle(d: 13 mm, center: [45 mm, -449 mm]), at: [[legs[0], 0], [legs[1], 0], [legs[2], 0]])
+  }
+  feet_front = extrude(foot_plan, 10 mm)
+  // The far side is the same
+  far_side = mirror(rail_front + legs_front + feet_front, across: xz)
+  // Cross ties run under the return belt
+  sketch tie_plan on xz {
+    outline = repeat(rect(50 mm, 60 mm, center: [0, 240 mm], corner: 4 mm), at: [[legs[0], 0], [legs[1], 0], [legs[2], 0]])
+  }
+  ties = extrude(tie_plan, 760 mm, both: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

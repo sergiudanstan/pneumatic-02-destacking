@@ -1,0 +1,18 @@
+partdown 3
+part "Compensator de înălțime (13)" {
+  material "1018 steel"
+  color "#7d868e"
+  bought
+
+  param stroke = 5 mm in 3..10 mm "Cursa arcului"
+  // Threaded sleeve through the cross bar, with two lock nuts
+  sketch half on xz { profile = polygon([[0, 50 mm], [6 mm, 50 mm], [6 mm, 78 mm], [11 mm, 78 mm], [11 mm, 146 mm], [7 mm, 150 mm], [7 mm, 158 mm], [0, 158 mm]]) }
+  sleeve = revolve(half, axis: y)
+  sketch nut_plan on xy(102 mm) { outline = ngon(6, across: 32 mm) }
+  nut_low = extrude(nut_plan, 10 mm)
+  sketch nut_plan_top on xy(132 mm) { outline = ngon(6, across: 32 mm) }
+  nut_top = extrude(nut_plan_top, 10 mm)
+  // Spring that takes up the height differences
+  spring = tube(along: helix(d: 14 mm, pitch: 5.5 mm, turns: 4.2, about: place(origin: [0, 0, 53 mm], z: [0, 0, 1], x: [1, 0, 0])), d: 2.2 mm)
+  frame lip = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

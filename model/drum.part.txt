@@ -1,0 +1,18 @@
+partdown 3
+part "Tambur bandă" {
+  material "1018 steel"
+  color "#c3c8cc"
+  made by turn then weld
+
+  param shaft = 402 mm in 380..500 mm "Capăt de arbore antrenat"
+  // Drum body, hollow at the ends
+  sketch body on xz { half = polygon([[0, -350 mm], [59.8 mm, -350 mm], [59.8 mm, 350 mm], [0, 350 mm]]) }
+  roll = revolve(body, axis: y)
+  sketch dish on roll.top { ring = circle(d: 104 mm) - circle(d: 50 mm) }
+  dish_top = cut(dish, depth: 12 mm)
+  sketch dish2 on roll.bottom { ring = circle(d: 104 mm) - circle(d: 50 mm) }
+  dish_low = cut(dish2, depth: 12 mm)
+  sketch shaft_plan on xy(-396 mm) { outline = circle(d: 30 mm) }
+  axle = extrude(shaft_plan, 396 mm + shaft)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
